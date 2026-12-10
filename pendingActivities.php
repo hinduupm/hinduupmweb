@@ -24,7 +24,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = intval($_POST['id']);
     $reviewer = 'admin:' . $_SESSION['username'];
 
-    if ($_POST['action'] === 'reject') {
+    if ($_POST['action'] === 'x_retry') {
+        $problem = activity_post_to_x($conn, $id);
+        $message = $problem ? 'Still could not post to X: ' . $problem : 'Posted to X.';
+    } elseif ($_POST['action'] === 'reject') {
         activity_reject($conn, $id, $reviewer);
         $message = 'Rejected.';
     } else {
@@ -46,6 +49,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($_POST['action'] === 'publish') {
             $problem = activity_publish($conn, $id, $reviewer);
             $message = $problem ? 'Saved, but not published: ' . $problem . '.' : 'Published.';
+            // Share it on X too. A failure here never undoes the publish.
+            if (!$problem && x_enabled()) {
+                $x_problem = activity_post_to_x($conn, $id);
+                $message .= $x_problem ? ' Not posted to X: ' . $x_problem . ' (you can retry below).' : ' Posted to X.';
+            }
             // Let the volunteer who sent the poster know it is live.
             $submitter = $problem ? null : activity_get($conn, $id)['submitted_by'];
             if ($submitter && strpos($submitter, '@') !== false) {
@@ -66,6 +74,7 @@ $types  = activity_types($conn);
 $places = activity_places($conn);
 $pending = $conn->query("SELECT id FROM spiritual_activities WHERE status = 'pending' ORDER BY created_at")->fetch_all(MYSQLI_ASSOC);
 $focus = isset($_GET['id']) ? intval($_GET['id']) : null;
+$x_failed = x_enabled() ? activity_x_failed($conn) : [];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -88,6 +97,26 @@ $focus = isset($_GET['id']) ? intval($_GET['id']) : null;
         <h1 class="text-center mb-4">Posters waiting for approval</h1>
         <?php if ($message): ?>
             <div class="alert alert-info"><?= htmlspecialchars($message); ?></div>
+        <?php endif; ?>
+        <?php if ($x_failed): ?>
+            <div class="card mb-4 border-warning">
+                <div class="card-header">Published, but not posted to X</div>
+                <ul class="list-group list-group-flush">
+                    <?php foreach ($x_failed as $f): ?>
+                        <li class="list-group-item">
+                            <form method="POST" class="d-flex align-items-center gap-2">
+                                <input type="hidden" name="id" value="<?= $f['id']; ?>">
+                                <input type="hidden" name="csrf" value="<?= $_SESSION['csrf']; ?>">
+                                <div class="flex-grow-1">
+                                    <?= htmlspecialchars($f['title'] ?: ('#' . $f['id'])); ?>
+                                    <div class="small text-muted"><?= htmlspecialchars($f['x_error'] ?? ''); ?></div>
+                                </div>
+                                <button type="submit" name="action" value="x_retry" class="btn btn-sm btn-outline-dark">Post to X again</button>
+                            </form>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
         <?php endif; ?>
         <?php if (!$pending): ?>
             <p class="text-center text-muted">Nothing is waiting for approval.</p>

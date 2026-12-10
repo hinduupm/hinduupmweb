@@ -42,4 +42,16 @@ return [
         'model'   => 'claude-opus-5-5',   // or 'claude-haiku-5-5', much cheaper
         'effort'  => 'low',
     ],
+
+    // Posting published posters to the organisation's X account (@hinduupm).
+    // OAuth 2.0 Client ID and Client Secret from the X Developer Console
+    // (console.x.com); see X_POSTING_SETUP.md. After filling these in, an admin
+    // connects the account once at connect_x.php.
+    'x' => [
+        'enabled'       => false,
+        'client_id'     => '',
+        'client_secret' => '',
+        'hashtags'      => '#HinduUPM',
+        'include_link'  => false, // a link raises the cost from ~$0.015 to ~$0.20 per post
+    ],
 ];

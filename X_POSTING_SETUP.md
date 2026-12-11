@@ -8,7 +8,7 @@ When an approver presses **Publish** on `pendingActivities.php`, the website als
 
 ## Daily quotes and festival wishes
 
-A daily message or quote card, or festival or special-day wishes, can be emailed to hinduupm.updates@gmail.com the same way as a poster. Claude recognises them and posts them **straight to X with no approval**. The caption is the quote or greeting in Tamil plus the hashtags. They don't appear on the website. To be sure an image is treated this way, put the word **quote** or **wishes** in the email subject (for example "quote" or "Pongal wishes"); without it, Claude decides from the image. The approvers, and the sender if they aren't an approver, get an email with the link to the post so a mistake can be deleted on x.com. If posting fails, the email says so, and the approval page lists it with a **Post to X again** button. The same image is never posted twice.
+A daily message or quote card, or festival or special-day wishes, can be emailed to hinduupm.updates@gmail.com the same way as a poster. Put the word **quote** or **wishes** in the email subject (for example "quote" or "Pongal wishes"); without it, Claude decides from the image. Claude writes a Tamil caption from the image; if you type text in the email body, that text is used as the caption instead. The approvers get an email with the caption and a link. On the approval page, under **Quotes and wishes for X**, check or edit the caption and press **Post to X** (the hashtags are added at the end), or **Reject**. These never appear on the website, and the same image is never posted twice. If posting fails, the item stays on the page with the reason so you can try again.
 
 ## Cost
 

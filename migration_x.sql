@@ -34,3 +34,9 @@ CREATE TABLE x_messages (
     x_error TEXT NULL,
     created_at DATETIME NOT NULL
 ) DEFAULT CHARSET = utf8mb4;
+
+-- Quotes and wishes wait for approval (added 2026-12-11). Run on its own
+-- if the x_messages table already exists.
+ALTER TABLE x_messages
+    MODIFY x_status ENUM('posting', 'posted', 'failed', 'rejected') NULL,
+    ADD COLUMN reviewed_by VARCHAR(100) NULL;

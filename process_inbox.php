@@ -136,7 +136,7 @@ function inbox_process(mysqli $conn, array $mail) {
         $note .= "\n\nThe sender marked this image as kind '" . $forced_kind . "'; fill in x_caption for it.";
     }
     $created = [];
-    $x_posts = [];  // quotes and wishes sent straight to X: [id, problem or null]
+    $x_posts = [];  // ids of quotes and wishes waiting for approval before X
     foreach ($mail['images'] as list($bytes, $mime)) {
         $hash = hash('sha256', $bytes);
         // Skip signature logos and other small inline images, and repeats.
@@ -175,7 +175,7 @@ function inbox_process(mysqli $conn, array $mail) {
         }
         if (in_array($kind, ['quote', 'wishes'], true) && x_enabled() && trim($fields['x_caption'] ?? '') !== '') {
             $message_id = x_message_create($conn, $kind, $fields['x_caption'], $image_url, $hash, $mail['from']);
-            $x_posts[] = [$message_id, x_message_post($conn, $message_id)];
+            $x_posts[] = $message_id;
             continue;
         }
         if (empty($fields['is_activity_poster']) || $kind !== 'activity') {
@@ -214,28 +214,23 @@ function inbox_process(mysqli $conn, array $mail) {
     return count($created);
 }
 
-// Tells the approvers (and the sender) what went to X, so a mistake can be deleted there.
+// Asks the approvers to check the caption and post each quote or wishes to X.
 function inbox_report_x_posts(mysqli $conn, array $mail, array $x_posts) {
     $site = rtrim(hinduupm_config()['site_url'], '/');
-    $lines = [];
-    foreach ($x_posts as list($id, $problem)) {
-        $message = x_message_get($conn, $id);
-        $lines[] = $problem
-            ? 'X-இல் பதிவிட முடியவில்லை: ' . $problem . "\nமீண்டும் முயற்சிக்க: " . $site . '/pendingActivities.php'
-            : 'X-இல் பதிவிடப்பட்டது: ' . x_post_url($message['x_post_id']);
-        $lines[] = $message['caption'] . "\n";
+    $body = "X-இல் பதிவிட, வாசகத்தை சரிபார்த்து ஒப்புதல் அளிக்கவும்:\n\n";
+    foreach ($x_posts as $id) {
+        $body .= x_message_get($conn, $id)['caption'] . "\n" . $site . '/pendingActivities.php#xmessage-' . $id . "\n\n";
     }
-    $body = implode("\n", $lines) . "\nஅனுப்பியவர்: " . $mail['from'];
-    $to = mail_config()['approvers'];
-    if (!mail_is_approver($mail['from'])) {
-        $to[] = $mail['from'];
-    }
-    foreach ($to as $address) {
+    $body .= 'அனுப்பியவர்: ' . $mail['from'];
+    foreach (mail_config()['approvers'] as $approver) {
         try {
-            mail_send($address, 'X பதிவு', $body);
+            mail_send($approver, 'X பதிவுக்கு ஒப்புதல் தேவை', $body);
         } catch (Throwable $e) {
-            inbox_log('mail to ' . $address . ': ' . $e->getMessage());
+            inbox_log('mail to ' . $approver . ': ' . $e->getMessage());
         }
+    }
+    if (!mail_is_approver($mail['from'])) {
+        inbox_reply($mail, 'பெறப்பட்டது', 'பெறப்பட்டது. ஒப்புதலுக்குப் பிறகு X-இல் பதிவிடப்படும். நன்றி!');
     }
 }
 

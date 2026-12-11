@@ -25,9 +25,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = intval($_POST['id']);
     $reviewer = 'admin:' . $_SESSION['username'];
 
-    if ($_POST['action'] === 'x_message_retry') {
-        $problem = x_message_post($conn, $id);
-        $message = $problem ? 'Still could not post to X: ' . $problem : 'Posted to X.';
+    if ($_POST['action'] === 'x_message_post') {
+        x_message_set_caption($conn, $id, trim($_POST['caption'] ?? ''));
+        $problem = trim($_POST['caption'] ?? '') === '' ? 'the caption is empty' : x_message_post($conn, $id, $reviewer);
+        $message = $problem ? 'Not posted to X: ' . $problem . '.' : 'Posted to X.';
+    } elseif ($_POST['action'] === 'x_message_reject') {
+        x_message_reject($conn, $id, $reviewer);
+        $message = 'Rejected; it will not be posted.';
     } elseif ($_POST['action'] === 'x_retry') {
         $problem = activity_post_to_x($conn, $id);
         $message = $problem ? 'Still could not post to X: ' . $problem : 'Posted to X.';
@@ -79,7 +83,7 @@ $places = activity_places($conn);
 $pending = $conn->query("SELECT id FROM spiritual_activities WHERE status = 'pending' ORDER BY created_at")->fetch_all(MYSQLI_ASSOC);
 $focus = isset($_GET['id']) ? intval($_GET['id']) : null;
 $x_failed = x_enabled() ? activity_x_failed($conn) : [];
-$x_messages_failed = x_enabled() ? x_messages_failed($conn) : [];
+$x_messages = x_enabled() ? x_messages_waiting($conn) : [];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -123,26 +127,37 @@ $x_messages_failed = x_enabled() ? x_messages_failed($conn) : [];
                 </ul>
             </div>
         <?php endif; ?>
-        <?php if ($x_messages_failed): ?>
-            <div class="card mb-4 border-warning">
-                <div class="card-header">Quotes and wishes not posted to X</div>
-                <ul class="list-group list-group-flush">
-                    <?php foreach ($x_messages_failed as $f): ?>
-                        <li class="list-group-item">
-                            <form method="POST" class="d-flex align-items-center gap-2">
-                                <input type="hidden" name="id" value="<?= $f['id']; ?>">
+        <?php if ($x_messages): ?>
+            <h2 class="h4 mb-3">Quotes and wishes for X</h2>
+            <p class="small text-muted">These go to X only, not the website. Check the caption, edit it if needed, and press Post to X. <?= htmlspecialchars(hinduupm_config()['x']['hashtags'] ?? ''); ?> is added at the end.</p>
+            <?php foreach ($x_messages as $xm): ?>
+                <form method="POST" class="card mb-4" id="xmessage-<?= $xm['id']; ?>">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <a href="<?= htmlspecialchars($xm['image_url']); ?>" target="_blank">
+                                <img src="<?= htmlspecialchars($xm['image_url']); ?>" class="img-fluid rounded-start" alt="Image">
+                            </a>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <input type="hidden" name="id" value="<?= $xm['id']; ?>">
                                 <input type="hidden" name="csrf" value="<?= $_SESSION['csrf']; ?>">
-                                <img src="<?= htmlspecialchars($f['image_url']); ?>" alt="" style="height: 60px;">
-                                <div class="flex-grow-1">
-                                    <?= htmlspecialchars($f['caption']); ?>
-                                    <div class="small text-muted"><?= htmlspecialchars($f['x_error'] ?? ''); ?></div>
-                                </div>
-                                <button type="submit" name="action" value="x_message_retry" class="btn btn-sm btn-outline-dark">Post to X again</button>
-                            </form>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
+                                <p class="small text-muted mb-2">
+                                    <?= $xm['kind'] === 'wishes' ? 'Wishes' : 'Quote'; ?> from <?= htmlspecialchars($xm['submitted_by'] ?? 'unknown'); ?> on <?= htmlspecialchars($xm['created_at']); ?>
+                                </p>
+                                <?php if ($xm['x_status'] === 'failed'): ?>
+                                    <div class="alert alert-warning py-1 small">Last try failed: <?= htmlspecialchars($xm['x_error'] ?? ''); ?></div>
+                                <?php endif; ?>
+                                <label class="form-label">Caption</label>
+                                <textarea class="form-control mb-3" name="caption" rows="4" maxlength="260"><?= htmlspecialchars($xm['caption']); ?></textarea>
+                                <button type="submit" name="action" value="x_message_post" class="btn btn-dark">Post to X</button>
+                                <button type="submit" name="action" value="x_message_reject" class="btn btn-outline-danger float-end" onclick="return confirm('Do not post this to X?');">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            <?php endforeach; ?>
+            <h2 class="h4 mb-3">Activity posters</h2>
         <?php endif; ?>
         <?php if (!$pending): ?>
             <p class="text-center text-muted">Nothing is waiting for approval.</p>

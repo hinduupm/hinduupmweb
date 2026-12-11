@@ -14,11 +14,19 @@ function poster_read($image_path, array $types, array $places, $caption = '') {
         return $p['place_id'] . ': ' . $p['place_name'];
     }, $places);
 
-    $prompt = "This is a poster from Hindu UPM (இந்து ஒருங்கிணைப்பு மேம்பாட்டு இயக்கம்) reporting a spiritual activity. "
-        . "It usually has a title banner, photos, and a box with மாவட்டம் (district, sometimes with a village after a dash), "
+    $prompt = "This image was emailed by Hindu UPM (இந்து ஒருங்கிணைப்பு மேம்பாட்டு இயக்கம்). Most are posters reporting a spiritual activity; "
+        . "some are instead a daily message or quote card, or festival or special-day wishes. "
+        . "An activity poster "
+        . "usually has a title banner, photos, and a box with மாவட்டம் (district, sometimes with a village after a dash), "
         . "இடம் (temple or place) and நாள் (date, day-month-year).\n\n"
-        . "Read the poster and fill in the fields:\n"
+        . "Read the image and fill in the fields:\n"
         . "- is_activity_poster: false if this is not such a poster.\n"
+        . "- kind: 'activity' for such an activity poster; 'quote' for a daily message, spiritual quote or teaching card; "
+        . "'wishes' for festival, special-day or occasion greetings; 'other' for anything else.\n"
+        . "- x_caption: only for quote or wishes, a caption for the organisation's X (Twitter) post in Tamil, at most 200 characters: "
+        . "for a quote, the quote's main words as written on the image; for wishes, the greeting (for example the festival name and wishes). "
+        . "No hashtags or links. Empty for activity and other.\n"
+        . "For quote, wishes and other, leave the activity fields empty and ids 0.\n"
         . "- title: the banner title exactly as written in Tamil.\n"
         . "- activity_type_id: the best match from the activity types below, or 0 if none fits. "
         . "Annadhanam at temples is Temple Annadhanam, at hospitals Hospital Annadhanam.\n"
@@ -39,6 +47,8 @@ function poster_read($image_path, array $types, array $places, $caption = '') {
         'type' => 'object',
         'properties' => [
             'is_activity_poster' => ['type' => 'boolean'],
+            'kind'               => ['type' => 'string', 'enum' => ['activity', 'quote', 'wishes', 'other']],
+            'x_caption'          => ['type' => 'string'],
             'title'              => ['type' => 'string'],
             'activity_type_id'   => ['type' => 'integer'],
             'district'           => ['type' => 'string'],
@@ -49,7 +59,7 @@ function poster_read($image_path, array $types, array $places, $caption = '') {
             'description'        => ['type' => 'string'],
             'notes'              => ['type' => 'string'],
         ],
-        'required' => ['is_activity_poster', 'title', 'activity_type_id', 'district', 'place_id',
+        'required' => ['is_activity_poster', 'kind', 'x_caption', 'title', 'activity_type_id', 'district', 'place_id',
                        'new_place_name', 'location', 'activity_date', 'description', 'notes'],
         'additionalProperties' => false,
     ];

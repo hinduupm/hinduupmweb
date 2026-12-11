@@ -1,8 +1,8 @@
 <?php
 // Daily message quotes and festival or special-day wishes that are emailed to
-// the posters address. They are not activities: they go straight to X, with
-// no approval, and never appear on the website. Approvers get an email with
-// the link to each post, so a mistake can be deleted on x.com.
+// the posters address. They are not activities and never appear on the
+// website: an approver checks or edits the caption on pendingActivities.php
+// and presses Post to X.
 require_once __DIR__ . '/x_client.php';
 
 function x_message_find_by_hash(mysqli $conn, $hash) {
@@ -28,12 +28,12 @@ function x_message_create(mysqli $conn, $kind, $caption, $image_url, $image_hash
 
 // Posts a message to X once. Never throws: returns null when posted,
 // otherwise the reason, which is also saved so the admin page can retry.
-function x_message_post(mysqli $conn, $id) {
+function x_message_post(mysqli $conn, $id, $reviewer) {
     $stmt = $conn->prepare(
-        "UPDATE x_messages SET x_status = 'posting', x_error = NULL
+        "UPDATE x_messages SET x_status = 'posting', x_error = NULL, reviewed_by = ?
          WHERE id = ? AND (x_status IS NULL OR x_status = 'failed')"
     );
-    $stmt->bind_param("i", $id);
+    $stmt->bind_param("si", $reviewer, $id);
     $stmt->execute();
     $claimed = $stmt->affected_rows === 1;
     $stmt->close();
@@ -75,12 +75,31 @@ function x_message_get(mysqli $conn, $id) {
     return $row;
 }
 
-// Messages whose X post failed, newest first.
-function x_messages_failed(mysqli $conn) {
+// Messages waiting for approval, or whose X post failed, oldest first.
+function x_messages_waiting(mysqli $conn) {
     return $conn->query(
-        "SELECT id, kind, caption, image_url, x_error FROM x_messages
-         WHERE x_status = 'failed' ORDER BY id DESC LIMIT 20"
+        "SELECT * FROM x_messages WHERE x_status IS NULL OR x_status = 'failed' ORDER BY id"
     )->fetch_all(MYSQLI_ASSOC);
+}
+
+// Saves an approver's edit to the caption, while the message is not yet posted.
+function x_message_set_caption(mysqli $conn, $id, $caption) {
+    $stmt = $conn->prepare(
+        "UPDATE x_messages SET caption = ? WHERE id = ? AND (x_status IS NULL OR x_status = 'failed')"
+    );
+    $stmt->bind_param("si", $caption, $id);
+    $stmt->execute();
+    $stmt->close();
+}
+
+function x_message_reject(mysqli $conn, $id, $reviewer) {
+    $stmt = $conn->prepare(
+        "UPDATE x_messages SET x_status = 'rejected', reviewed_by = ?
+         WHERE id = ? AND (x_status IS NULL OR x_status = 'failed')"
+    );
+    $stmt->bind_param("si", $reviewer, $id);
+    $stmt->execute();
+    $stmt->close();
 }
 
 function x_post_url($post_id) {

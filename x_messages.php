@@ -4,6 +4,7 @@
 // website: an approver checks or edits the caption on pendingActivities.php
 // and presses Post to X.
 require_once __DIR__ . '/x_client.php';
+require_once __DIR__ . '/tamil_date.php';
 
 function x_message_find_by_hash(mysqli $conn, $hash) {
     $stmt = $conn->prepare("SELECT id FROM x_messages WHERE image_hash = ?");
@@ -48,7 +49,7 @@ function x_message_post(mysqli $conn, $id, $reviewer) {
         $message = $stmt->get_result()->fetch_assoc();
         $stmt->close();
 
-        $post_id = x_post_with_image($conn, x_message_caption($message['caption']),
+        $post_id = x_post_with_image($conn, x_message_caption($message['caption'], $message['kind']),
             __DIR__ . '/' . ltrim($message['image_url'], '/'));
         $stmt = $conn->prepare("UPDATE x_messages SET x_status = 'posted', x_post_id = ?, x_posted_at = NOW() WHERE id = ?");
         $stmt->bind_param("si", $post_id, $id);
@@ -106,11 +107,27 @@ function x_post_url($post_id) {
     return 'https://x.com/i/web/status/' . $post_id;
 }
 
-// The caption Claude read from the image, plus the hashtags, cut to fit X.
-function x_message_caption($caption) {
+// Caption for a daily quote: the hashtag, then the header line Claude read
+// from the image (Tamil date, weekday, special day, date), e.g.
+// "#TempleDivineMessage\n25 கார்த்திகை வெள்ளிக்கிழமை | 11.12.2026".
+// Without a header, today's calculated Tamil date and date are used.
+function x_quote_caption($header = '') {
+    $tag = trim(hinduupm_config()['x']['quote_hashtags'] ?? '#TempleDivineMessage');
+    $header = trim($header);
+    if ($header === '') {
+        $ymd = (new DateTime('now', new DateTimeZone('Asia/Kolkata')))->format('Y-m-d');
+        list($month, $day) = explode(' ', tamil_date($ymd));
+        $header = $day . ' ' . $month . ' | ' . date('d.m.Y', strtotime($ymd));
+    }
+    return $tag . "\n" . $header;
+}
+
+// The text posted to X. Wishes get the hashtags added; a quote's caption
+// already has its own. Cut to fit X's 280 characters.
+function x_message_caption($caption, $kind) {
     $cfg = hinduupm_config()['x'] ?? [];
     $caption = trim($caption);
-    $tags = trim($cfg['hashtags'] ?? '');
+    $tags = $kind === 'quote' ? '' : trim($cfg['hashtags'] ?? '');
     $build = function ($c) use ($tags) {
         return implode("\n\n", array_filter([$c, $tags], 'strlen'));
     };

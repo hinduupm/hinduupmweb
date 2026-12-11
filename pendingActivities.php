@@ -14,6 +14,7 @@ if (empty($_SESSION['csrf'])) {
 include 'db_connection.php';
 require_once __DIR__ . '/activity_lib.php';
 require_once __DIR__ . '/mail_client.php';
+require_once __DIR__ . '/x_messages.php';
 
 $message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -24,7 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = intval($_POST['id']);
     $reviewer = 'admin:' . $_SESSION['username'];
 
-    if ($_POST['action'] === 'x_retry') {
+    if ($_POST['action'] === 'x_message_retry') {
+        $problem = x_message_post($conn, $id);
+        $message = $problem ? 'Still could not post to X: ' . $problem : 'Posted to X.';
+    } elseif ($_POST['action'] === 'x_retry') {
         $problem = activity_post_to_x($conn, $id);
         $message = $problem ? 'Still could not post to X: ' . $problem : 'Posted to X.';
     } elseif ($_POST['action'] === 'reject') {
@@ -75,6 +79,7 @@ $places = activity_places($conn);
 $pending = $conn->query("SELECT id FROM spiritual_activities WHERE status = 'pending' ORDER BY created_at")->fetch_all(MYSQLI_ASSOC);
 $focus = isset($_GET['id']) ? intval($_GET['id']) : null;
 $x_failed = x_enabled() ? activity_x_failed($conn) : [];
+$x_messages_failed = x_enabled() ? x_messages_failed($conn) : [];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -112,6 +117,27 @@ $x_failed = x_enabled() ? activity_x_failed($conn) : [];
                                     <div class="small text-muted"><?= htmlspecialchars($f['x_error'] ?? ''); ?></div>
                                 </div>
                                 <button type="submit" name="action" value="x_retry" class="btn btn-sm btn-outline-dark">Post to X again</button>
+                            </form>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+        <?php if ($x_messages_failed): ?>
+            <div class="card mb-4 border-warning">
+                <div class="card-header">Quotes and wishes not posted to X</div>
+                <ul class="list-group list-group-flush">
+                    <?php foreach ($x_messages_failed as $f): ?>
+                        <li class="list-group-item">
+                            <form method="POST" class="d-flex align-items-center gap-2">
+                                <input type="hidden" name="id" value="<?= $f['id']; ?>">
+                                <input type="hidden" name="csrf" value="<?= $_SESSION['csrf']; ?>">
+                                <img src="<?= htmlspecialchars($f['image_url']); ?>" alt="" style="height: 60px;">
+                                <div class="flex-grow-1">
+                                    <?= htmlspecialchars($f['caption']); ?>
+                                    <div class="small text-muted"><?= htmlspecialchars($f['x_error'] ?? ''); ?></div>
+                                </div>
+                                <button type="submit" name="action" value="x_message_retry" class="btn btn-sm btn-outline-dark">Post to X again</button>
                             </form>
                         </li>
                     <?php endforeach; ?>

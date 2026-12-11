@@ -18,3 +18,19 @@ CREATE TABLE x_auth (
     expires_at DATETIME NOT NULL,
     updated_at DATETIME NOT NULL
 ) DEFAULT CHARSET = utf8mb4;
+
+-- Daily quotes and festival wishes that go straight to X (added 2026-12-11).
+-- Run this part on its own if the lines above were run already.
+CREATE TABLE x_messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    kind VARCHAR(20) NOT NULL,
+    caption TEXT NOT NULL,
+    image_url VARCHAR(255) NOT NULL,
+    image_hash CHAR(64) NOT NULL UNIQUE,
+    submitted_by VARCHAR(255) NULL,
+    x_status ENUM('posting', 'posted', 'failed') NULL,
+    x_post_id VARCHAR(32) NULL,
+    x_posted_at DATETIME NULL,
+    x_error TEXT NULL,
+    created_at DATETIME NOT NULL
+) DEFAULT CHARSET = utf8mb4;

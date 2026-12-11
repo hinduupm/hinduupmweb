@@ -26,6 +26,7 @@ register_shutdown_function(function () {
 require_once __DIR__ . '/mail_client.php';
 require_once __DIR__ . '/activity_lib.php';
 require_once __DIR__ . '/poster_reader.php';
+require_once __DIR__ . '/x_messages.php';
 include __DIR__ . '/db_connection.php';
 
 const MAX_ATTEMPTS = 3;
@@ -128,10 +129,12 @@ function inbox_process(mysqli $conn, array $mail) {
 
     $note = trim($mail['subject'] . "\n" . $mail['text']);
     $created = [];
+    $x_posts = [];  // quotes and wishes sent straight to X: [id, problem or null]
     foreach ($mail['images'] as list($bytes, $mime)) {
         $hash = hash('sha256', $bytes);
         // Skip signature logos and other small inline images, and repeats.
-        if (strlen($bytes) < MIN_IMAGE_BYTES || activity_find_by_hash($conn, $hash)) {
+        if (strlen($bytes) < MIN_IMAGE_BYTES || activity_find_by_hash($conn, $hash)
+            || (x_enabled() && x_message_find_by_hash($conn, $hash))) {
             continue;
         }
 
@@ -154,13 +157,25 @@ function inbox_process(mysqli $conn, array $mail) {
             }
         }
 
-        if (empty($fields['is_activity_poster'])) {
+        $kind = $fields['kind'] ?? '';
+        if (in_array($kind, ['quote', 'wishes'], true) && x_enabled() && trim($fields['x_caption'] ?? '') !== '') {
+            $message_id = x_message_create($conn, $kind, $fields['x_caption'], $image_url, $hash, $mail['from']);
+            $x_posts[] = [$message_id, x_message_post($conn, $message_id)];
+            continue;
+        }
+        if (empty($fields['is_activity_poster']) || $kind !== 'activity') {
             unlink(__DIR__ . '/' . $image_url);
             continue;
         }
         $created[] = activity_create_pending($conn, $fields, $image_url, $hash, $mail['from']);
     }
 
+    if ($x_posts) {
+        inbox_report_x_posts($conn, $mail, $x_posts);
+    }
+    if (!$created && $x_posts) {
+        return count($x_posts);
+    }
     if (!$created) {
         inbox_reply($mail, 'புதிய போஸ்டர் இல்லை', 'இந்த போஸ்டர் ஏற்கனவே பெறப்பட்டது, அல்லது செயல்பாட்டு போஸ்டர் போல் தெரியவில்லை.');
         return 0;
@@ -182,6 +197,31 @@ function inbox_process(mysqli $conn, array $mail) {
         inbox_reply($mail, 'போஸ்டர் பெறப்பட்டது', 'போஸ்டர் பெறப்பட்டது. ஒப்புதலுக்குப் பிறகு இணையதளத்தில் வெளியிடப்படும். நன்றி!');
     }
     return count($created);
+}
+
+// Tells the approvers (and the sender) what went to X, so a mistake can be deleted there.
+function inbox_report_x_posts(mysqli $conn, array $mail, array $x_posts) {
+    $site = rtrim(hinduupm_config()['site_url'], '/');
+    $lines = [];
+    foreach ($x_posts as list($id, $problem)) {
+        $message = x_message_get($conn, $id);
+        $lines[] = $problem
+            ? 'X-இல் பதிவிட முடியவில்லை: ' . $problem . "\nமீண்டும் முயற்சிக்க: " . $site . '/pendingActivities.php'
+            : 'X-இல் பதிவிடப்பட்டது: ' . x_post_url($message['x_post_id']);
+        $lines[] = $message['caption'] . "\n";
+    }
+    $body = implode("\n", $lines) . "\nஅனுப்பியவர்: " . $mail['from'];
+    $to = mail_config()['approvers'];
+    if (!mail_is_approver($mail['from'])) {
+        $to[] = $mail['from'];
+    }
+    foreach ($to as $address) {
+        try {
+            mail_send($address, 'X பதிவு', $body);
+        } catch (Throwable $e) {
+            inbox_log('mail to ' . $address . ': ' . $e->getMessage());
+        }
+    }
 }
 
 function inbox_reply(array $mail, $subject, $text) {

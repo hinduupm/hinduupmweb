@@ -128,6 +128,13 @@ function inbox_process(mysqli $conn, array $mail) {
     }
 
     $note = trim($mail['subject'] . "\n" . $mail['text']);
+    // The word "quote" or "wishes" in the subject marks a daily quote or
+    // greeting for X, whatever the image looks like.
+    $forced_kind = null;
+    if (preg_match('/\b(quote|wishes)\b/i', $mail['subject'], $m)) {
+        $forced_kind = strtolower($m[1]);
+        $note .= "\n\nThe sender marked this image as kind '" . $forced_kind . "'; fill in x_caption for it.";
+    }
     $created = [];
     $x_posts = [];  // quotes and wishes sent straight to X: [id, problem or null]
     foreach ($mail['images'] as list($bytes, $mime)) {
@@ -157,7 +164,10 @@ function inbox_process(mysqli $conn, array $mail) {
             }
         }
 
-        $kind = $fields['kind'] ?? '';
+        $kind = $forced_kind ?? ($fields['kind'] ?? '');
+        if ($forced_kind && trim($fields['x_caption'] ?? '') === '') {
+            $fields['x_caption'] = trim($mail['text']) ?: trim(preg_replace('/\b(quote|wishes)\b/i', '', $mail['subject']));
+        }
         if (in_array($kind, ['quote', 'wishes'], true) && x_enabled() && trim($fields['x_caption'] ?? '') !== '') {
             $message_id = x_message_create($conn, $kind, $fields['x_caption'], $image_url, $hash, $mail['from']);
             $x_posts[] = [$message_id, x_message_post($conn, $message_id)];

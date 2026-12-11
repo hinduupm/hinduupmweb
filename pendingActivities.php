@@ -129,7 +129,7 @@ $x_messages = x_enabled() ? x_messages_waiting($conn) : [];
         <?php endif; ?>
         <?php if ($x_messages): ?>
             <h2 class="h4 mb-3">Quotes and wishes for X</h2>
-            <p class="small text-muted">These go to X only, not the website. Check the caption, edit it if needed, and press Post to X. <?= htmlspecialchars(hinduupm_config()['x']['hashtags'] ?? ''); ?> is added at the end.</p>
+            <p class="small text-muted">These go to X only, not the website. Check the caption, edit it if needed, and press Post to X. Wishes get <?= htmlspecialchars(hinduupm_config()['x']['hashtags'] ?? ''); ?> added at the end; a quote is posted exactly as written here.</p>
             <?php foreach ($x_messages as $xm): ?>
                 <form method="POST" class="card mb-4" id="xmessage-<?= $xm['id']; ?>">
                     <div class="row g-0">

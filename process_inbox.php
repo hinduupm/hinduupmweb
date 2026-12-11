@@ -168,10 +168,15 @@ function inbox_process(mysqli $conn, array $mail) {
         if ($forced_kind && trim($fields['x_caption'] ?? '') === '') {
             $fields['x_caption'] = trim($mail['text']) ?: trim(preg_replace('/\b(quote|wishes)\b/i', '', $mail['subject']));
         }
-        // Text typed in the email body is used as the caption, word for word.
+        // Wishes: text typed in the email body is used as the caption, word for word.
         $own_caption = inbox_own_caption($mail['text']);
-        if ($own_caption !== '' && in_array($kind, ['quote', 'wishes'], true)) {
+        if ($own_caption !== '' && $kind === 'wishes') {
             $fields['x_caption'] = $own_caption;
+        }
+        // Quotes: the image already carries the message, so the caption is
+        // only the hashtag and the header's dates and special day.
+        if ($kind === 'quote') {
+            $fields['x_caption'] = x_quote_caption($fields['x_caption'] ?? '');
         }
         if (in_array($kind, ['quote', 'wishes'], true) && x_enabled() && trim($fields['x_caption'] ?? '') !== '') {
             $message_id = x_message_create($conn, $kind, $fields['x_caption'], $image_url, $hash, $mail['from']);

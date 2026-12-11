@@ -51,7 +51,8 @@ return [
         'enabled'       => false,
         'client_id'     => '',
         'client_secret' => '',
-        'hashtags'      => '#HinduUPM',
+        'hashtags'      => '#HinduUPM',             // added to activity posts and wishes
+        'quote_hashtags' => '#TempleDivineMessage', // daily quotes: this tag plus the image's header (dates, special day)
         'include_link'  => false, // a link raises the cost from ~$0.015 to ~$0.20 per post
     ],
 ];

@@ -168,6 +168,11 @@ function inbox_process(mysqli $conn, array $mail) {
         if ($forced_kind && trim($fields['x_caption'] ?? '') === '') {
             $fields['x_caption'] = trim($mail['text']) ?: trim(preg_replace('/\b(quote|wishes)\b/i', '', $mail['subject']));
         }
+        // Text typed in the email body is used as the caption, word for word.
+        $own_caption = inbox_own_caption($mail['text']);
+        if ($own_caption !== '' && in_array($kind, ['quote', 'wishes'], true)) {
+            $fields['x_caption'] = $own_caption;
+        }
         if (in_array($kind, ['quote', 'wishes'], true) && x_enabled() && trim($fields['x_caption'] ?? '') !== '') {
             $message_id = x_message_create($conn, $kind, $fields['x_caption'], $image_url, $hash, $mail['from']);
             $x_posts[] = [$message_id, x_message_post($conn, $message_id)];
@@ -232,6 +237,21 @@ function inbox_report_x_posts(mysqli $conn, array $mail, array $x_posts) {
             inbox_log('mail to ' . $address . ': ' . $e->getMessage());
         }
     }
+}
+
+// The sender's own words in the email body, without a forwarded message,
+// quoted reply, signature or "Sent from my phone" line. Empty if none.
+function inbox_own_caption($text) {
+    $text = str_replace("\r\n", "\n", (string) $text);
+    foreach (['/^-{2,}\s*Forwarded message/mi', '/^-- ?$/m', '/^Sent from /mi', '/^On .+ wrote:$/mi'] as $cut) {
+        if (preg_match($cut, $text, $m, PREG_OFFSET_CAPTURE)) {
+            $text = substr($text, 0, $m[0][1]);
+        }
+    }
+    $lines = array_filter(explode("\n", $text), function ($line) {
+        return strpos(ltrim($line), '>') !== 0;
+    });
+    return trim(preg_replace("/\n{3,}/", "\n\n", implode("\n", $lines)));
 }
 
 function inbox_reply(array $mail, $subject, $text) {

@@ -118,11 +118,11 @@ function page_start($title, $active, $description = '', $image = '') {
 <meta property="og:description" content="<?= e($description ?: t('site.description')) ?>">
 <meta property="og:image" content="<?= e($image ?: 'https://hinduupm.org/new/assets/img/hero.webp') ?>">
 <meta name="theme-color" content="#162b75">
-<link rel="icon" href="assets/img/logo.webp">
+<link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=6">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 </head>
 <body class="lang-<?= $lang ?>">
 <a class="skip" href="#main"><?= e(t('nav.skip')) ?></a>
@@ -130,8 +130,8 @@ function page_start($title, $active, $description = '', $image = '') {
   <div class="wrap bar">
     <img class="deity" src="assets/img/lingam.webp" width="360" height="280" alt="<?= e(t('alt.lingam')) ?>">
     <a class="brand" href="./">
-      <img src="assets/img/logo.webp" width="64" height="64" alt="">
-      <span><b><?= e(t('site.name')) ?></b><small><?= e(t('site.tagline')) ?></small></span>
+      <img src="assets/img/logo.webp" width="256" height="240" alt="Hindu UPM">
+      <span class="names"><b lang="ta">இந்து ஒருங்கிணைப்பு மேம்பாட்டு இயக்கம்</b><b lang="en">Hindu United Progressive Movement</b></span>
     </a>
     <img class="deity" src="assets/img/krishna.webp" width="109" height="164" alt="<?= e(t('alt.krishna')) ?>">
   </div>

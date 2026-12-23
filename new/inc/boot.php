@@ -117,12 +117,12 @@ function page_start($title, $active, $description = '') {
 <meta property="og:title" content="<?= e($full) ?>">
 <meta property="og:description" content="<?= e($description ?: t('site.description')) ?>">
 <meta property="og:image" content="https://hinduupm.org/new/assets/img/hero.webp">
-<meta name="theme-color" content="#06163f">
+<meta name="theme-color" content="#162b75">
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
 <body class="lang-<?= $lang ?>">
 <a class="skip" href="#main"><?= e(t('nav.skip')) ?></a>

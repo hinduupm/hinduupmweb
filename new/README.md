@@ -7,7 +7,7 @@ X posting are not touched.
 - `inc/boot.php` — language choice (`?lang=ta|en|hi`, remembered in a cookie; Tamil by default, English for browsers with a non-Indian English locale), `t()` for text, the shared header, menu and footer.
 - `lang/ta.php`, `lang/en.php`, `lang/hi.php` — all page text. Change wording here; a missing key falls back to English.
 - `inc/activities.php` — published activities from `spiritual_activities`, grouped by date, with the Tamil calendar date.
-- `assets/` — one stylesheet (blue damask, saffron, gold, as in the profile video), a small menu script, WebP images.
+- `assets/` — one stylesheet (blue #162B75, saffron, gold), a small menu script, WebP images.
 
 Local preview without a database:
 

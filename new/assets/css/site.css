@@ -294,3 +294,43 @@ h2.district { margin: 32px 0 14px; padding-bottom: 6px; border-bottom: 1px solid
   .cards .event { grid-column: auto; }
 }
 .seva b { overflow-wrap: anywhere; }
+
+/* Teaching pages (வெற்றிக்கான வழிமுறைகள்) */
+.teach-head .eyebrow a { color: inherit; text-decoration: none; }
+.teach-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+.prose { max-width: 760px; font-size: 18px; line-height: 1.85; }
+.lang-ta .prose { font-size: 17.5px; }
+.prose > * + * { margin-top: 16px; }
+.prose h2 { font-size: 26px; margin-top: 36px; }
+.prose h3 { font-size: 21px; margin-top: 32px; padding-left: 12px; border-left: 4px solid var(--saffron); }
+.prose strong { color: var(--gold); }
+.prose a { color: var(--gold); }
+.prose ul, .prose ol { padding-left: 24px; }
+.teach-img { width: 100%; height: 300px; border-radius: var(--radius); }
+.om-band { height: 160px; border-radius: var(--radius); display: grid; place-items: center; font-size: 110px; line-height: 1; color: var(--gold); background: radial-gradient(circle, rgba(242,108,30,.55), var(--navy) 70%); }
+.prose .mantra { background: var(--navy); border: 1px solid var(--line); border-left: 5px solid var(--saffron); border-radius: var(--radius); padding: 18px 22px; font-family: var(--head-font); font-size: 1.1em; color: var(--gold); text-align: center; line-height: 1.9; }
+.lang-en .prose .mantra { font-family: Georgia, serif; }
+.prose .mantra h3 { border: 0; padding: 0; margin: 0; font-size: 1em; }
+.prose .mantra p { margin: 0; }
+.prose .mantra p + p { margin-top: 8px; color: var(--muted); font-size: .9em; }
+.prose table { border-collapse: collapse; width: 100%; background: var(--panel); border-radius: var(--radius); overflow: hidden; font-size: 16px; }
+.prose td, .prose th { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose tr:last-child td { border-bottom: 0; }
+.prose audio { width: 100%; }
+.teach-next { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px !important; padding-top: 20px; border-top: 1px solid var(--line); font-weight: 700; }
+.teach-next a { color: var(--saffron); text-decoration: none; }
+.teach-nav { padding: 18px 20px; position: sticky; top: 80px; }
+.teach-nav h2 { font-size: 19px; margin-bottom: 8px; }
+.teach-nav ol { padding-left: 22px; }
+.teach-nav li { padding: 5px 0; }
+.teach-nav a { text-decoration: none; }
+.teach-nav a[aria-current] { color: var(--saffron); font-weight: 700; }
+@media (max-width: 1000px) {
+  .teach-layout { grid-template-columns: 1fr; }
+  .teach-nav { position: static; }
+}
+@media (max-width: 700px) {
+  .prose { font-size: 16.5px; }
+  .teach-img { height: 200px; }
+  .prose td, .prose th { padding: 8px 10px; font-size: 14.5px; }
+}

@@ -68,8 +68,7 @@ function lang_url($lang) {
 
 // The old pages that hold the full text of each teaching, per language.
 function teaching_url($n) {
-    $suffix = ['ta' => '', 'en' => '_eng', 'hi' => '_hi'][site_lang()];
-    return "/method_{$n}{$suffix}.html";
+    return "teaching.php?n=$n";
 }
 
 // Database connection for public pages. Returns null instead of stopping the
@@ -122,7 +121,7 @@ function page_start($title, $active, $description = '', $image = '') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
 </head>
 <body class="lang-<?= $lang ?>">
 <a class="skip" href="#main"><?= e(t('nav.skip')) ?></a>

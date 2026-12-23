@@ -104,8 +104,8 @@ function page_start($title, $active, $description = '', $image = '') {
     $full = $title ? $title . ' · ' . t('site.name') : t('site.name') . ' · ' . t('site.tagline');
     $nav = [
         'home' => './', 'about' => 'about.php', 'seva' => 'seva.php',
-        'activities' => 'activities.php', 'videos' => 'https://www.youtube.com/@godisverynear',
-        'books' => '/publication.html', 'contact' => 'contact.php',
+        'activities' => 'activities.php', 'events' => 'events.php', 'videos' => 'videos.php',
+        'books' => 'books.php', 'volunteers' => 'volunteers.php', 'contact' => 'contact.php',
     ];
     ?><!doctype html>
 <html lang="<?= $lang ?>">
@@ -122,7 +122,7 @@ function page_start($title, $active, $description = '', $image = '') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 </head>
 <body class="lang-<?= $lang ?>">
 <a class="skip" href="#main"><?= e(t('nav.skip')) ?></a>
@@ -140,7 +140,7 @@ function page_start($title, $active, $description = '', $image = '') {
       <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="<?= e(t('nav.menu')) ?>">☰ <?= e(t('nav.menu')) ?></button>
       <nav id="menu" class="menu" aria-label="Main">
         <?php foreach ($nav as $key => $href): ?>
-          <a href="<?= e($href) ?>" <?= $key === $active ? 'aria-current="page"' : '' ?>><?= e(t("nav.$key")) ?></a>
+          <a class="nav-<?= $key ?>" href="<?= e($href) ?>" <?= $key === $active ? 'aria-current="page"' : '' ?>><?= e(t("nav.$key")) ?></a>
         <?php endforeach; ?>
       </nav>
       <nav class="langs" aria-label="Language">
@@ -167,7 +167,7 @@ function page_end() {
     </div>
     <div>
       <h2><?= e(t('footer.links')) ?></h2>
-      <p><a href="seva.php"><?= e(t('nav.seva')) ?></a><br><a href="/publication.html"><?= e(t('nav.books')) ?></a><br><a href="https://www.youtube.com/@godisverynear">YouTube</a> · <a href="https://x.com/hinduupm">X</a></p>
+      <p><a href="seva.php"><?= e(t('nav.seva')) ?></a><br><a href="books.php"><?= e(t('nav.books')) ?></a><br><a href="volunteers.php"><?= e(t('nav.volunteers')) ?></a><br><a href="videos.php">YouTube</a> · <a href="https://x.com/hinduupm">X</a></p>
     </div>
     <div>
       <h2><?= e(t('footer.donate')) ?></h2>
@@ -176,7 +176,7 @@ function page_end() {
   </div>
   <p class="wrap copy">© <?= date('Y') ?> Hindu United Progressive Movement · Regd 185/4-2012</p>
 </footer>
-<script src="assets/js/site.js?v=2" defer></script>
+<script src="assets/js/site.js?v=3" defer></script>
 </body>
 </html>
 <?php

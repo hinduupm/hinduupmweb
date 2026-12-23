@@ -8,7 +8,7 @@ $teachings = [
     1 => ['img' => null, 'url' => teaching_url(1)],
     2 => ['img' => 'prayer', 'url' => teaching_url(2)],
     3 => ['img' => 'yoga', 'url' => teaching_url(3)],
-    4 => ['img' => 'books', 'url' => '/publication.html'],
+    4 => ['img' => 'books', 'url' => 'books.php'],
     5 => ['img' => 'class', 'url' => teaching_url(4)],
 ];
 $seva_imgs = [1 => 'door', 2 => 'temple', 3 => 'yoga', 4 => 'anna', 5 => 'books', 6 => 'fair', 7 => 'gvn', 8 => 'prayer'];
@@ -100,11 +100,11 @@ page_start('', 'home');
   <div class="wrap">
     <div class="section-head">
       <h2><?= e(t('videos.title')) ?></h2>
-      <a href="https://www.youtube.com/@godisverynear">YouTube →</a>
+      <a href="videos.php"><?= e(t('videos.all')) ?> →</a>
     </div>
     <div class="videos">
-      <a class="video" href="https://www.youtube.com/@godisverynear"><img src="assets/img/gvn.webp" alt="GodIsVeryNear" loading="lazy" width="720" height="405"><span>GodIsVeryNear</span></a>
-      <a class="video" href="https://www.youtube.com/channel/UCnB_TsbRvtXbI6mPFtuRlsw"><img src="assets/img/dt.webp" alt="DheiveegaThendral" loading="lazy" width="720" height="405"><span>DheiveegaThendral</span></a>
+      <a class="video" href="videos.php#gvn"><img src="assets/img/gvn.webp" alt="GodIsVeryNear" loading="lazy" width="720" height="405"><span>GodIsVeryNear</span></a>
+      <a class="video" href="videos.php#dt"><img src="assets/img/dt.webp" alt="DheiveegaThendral" loading="lazy" width="720" height="405"><span>DheiveegaThendral</span></a>
     </div>
   </div>
 </section>

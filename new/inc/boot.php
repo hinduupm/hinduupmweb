@@ -131,7 +131,7 @@ function page_start($title, $active, $description = '') {
     <img class="deity" src="assets/img/lingam.webp" width="360" height="280" alt="<?= e(t('alt.lingam')) ?>">
     <a class="brand" href="./">
       <img src="assets/img/logo.webp" width="64" height="64" alt="">
-      <span><b><?= e(t('site.name')) ?></b><small>Hindu United Progressive Movement</small></span>
+      <span><b><?= e(t('site.name')) ?></b><small><?= e(t('site.tagline')) ?></small></span>
     </a>
     <img class="deity" src="assets/img/krishna.webp" width="109" height="164" alt="<?= e(t('alt.krishna')) ?>">
   </div>

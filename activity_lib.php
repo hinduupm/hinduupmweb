@@ -1,6 +1,7 @@
 <?php
 // Shared helpers for activities that arrive as emailed posters.
 require_once __DIR__ . '/x_client.php';
+require_once __DIR__ . '/poster_thumb.php';
 
 function activity_types(mysqli $conn) {
     return $conn->query("SELECT id, type_name, description FROM activity_types ORDER BY id")->fetch_all(MYSQLI_ASSOC);
@@ -87,6 +88,7 @@ function activity_publish(mysqli $conn, $id, $reviewer) {
     $stmt->bind_param("isi", $place_id, $reviewer, $id);
     $stmt->execute();
     $stmt->close();
+    poster_thumb_make($activity['image_url']);   // small copy for the public lists
     return null;
 }
 

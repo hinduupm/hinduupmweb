@@ -9,7 +9,9 @@ X posting are not touched.
 - `inc/activities.php` — published activities from `spiritual_activities`, grouped by date, with the Tamil calendar date.
 - `assets/` — one stylesheet (blue #162B75, saffron, gold), a small menu script, WebP images.
 
-Local preview without a database:
+- `activities.php` — the public archive (filters by type, district, month, and search); `activity.php?id=N` — one activity, shareable.
+- Poster thumbnails (`/poster_thumb.php`) are made when an approver publishes, and on first view for older posters, in `images/uploads/thumbs/`.
 
-    HINDUUPM_DEMO_ACTIVITIES=/path/to/rows.json php -S 127.0.0.1:8099
-    # then open http://127.0.0.1:8099/new/
+Local preview: put database settings in `config.local.php` (see `config.example.php`), then
+
+    php -S 127.0.0.1:8099    # open http://127.0.0.1:8099/new/

@@ -65,7 +65,7 @@ page_start('', 'home');
   <div class="wrap">
     <div class="section-head">
       <h2><?= e(t('today.title')) ?></h2>
-      <a href="/viewactivities.php"><?= e(t('today.all')) ?></a>
+      <a href="activities.php"><?= e(t('today.all')) ?></a>
     </div>
     <?php if (!$days): ?>
       <p class="muted"><?= e(t('today.none')) ?></p>

@@ -135,6 +135,33 @@ h2 { font-size: 30px; }
 .bank dt { color: var(--muted); }
 .bank dd { font-weight: 600; }
 
+/* Activity archive */
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; background: var(--navy); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); min-width: 160px; }
+.filters label.grow { flex: 1; min-width: 200px; }
+.filters select, .filters input { font: inherit; font-size: 15px; color: #fff; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.filters .btn { margin: 0; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.filters .clear { color: var(--saffron); font-weight: 700; align-self: center; }
+.empty { margin-top: 24px; }
+.more-row { text-align: center; margin-top: 28px; }
+.card-body h4 a { text-decoration: none; }
+.card-body h4 a:hover { color: var(--gold); }
+
+/* One activity */
+.back { color: var(--saffron); font-weight: 700; text-decoration: none; }
+.activity { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 16px; align-items: start; }
+.poster img { width: 100%; border-radius: var(--radius); border: 2px solid var(--saffron); background: #fff; }
+.activity h1 { font-size: 32px; margin: 10px 0 14px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-bottom: 16px; }
+.facts dt { color: var(--muted); }
+.facts dd { font-weight: 600; }
+.desc { margin-bottom: 18px; }
+.share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.share .btn { margin: 0; }
+.btn-share { background: #128c4a; }
+.btn-share + .btn-share { background: #000; }
+.related-head { margin: 40px 0 16px; }
+
 /* Footer */
 .site-footer { background: var(--navy); border-top: 3px solid var(--saffron); margin-top: 40px; padding: 36px 0 18px; font-size: 15px; }
 .site-footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
@@ -173,6 +200,9 @@ h2 { font-size: 30px; }
   .teaching img, .om-tile { height: 110px; }
   .mission, .cards, .cards-2, .seva-grid, .videos, .split, .site-footer .cols { grid-template-columns: 1fr; }
   .seva-row { grid-template-columns: 1fr; gap: 0; }
+  .activity { grid-template-columns: 1fr; gap: 16px; }
+  .activity h1 { font-size: 24px; }
+  .filters label { min-width: 0; flex: 1 1 140px; }
   .seva-row > div { padding: 16px; }
   .video img { height: 200px; }
 }

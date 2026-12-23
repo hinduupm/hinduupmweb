@@ -99,12 +99,12 @@ function site_db() {
     return $conn;
 }
 
-function page_start($title, $active, $description = '') {
+function page_start($title, $active, $description = '', $image = '') {
     $lang = site_lang();
     $full = $title ? $title . ' · ' . t('site.name') : t('site.name') . ' · ' . t('site.tagline');
     $nav = [
         'home' => './', 'about' => 'about.php', 'seva' => 'seva.php',
-        'activities' => '/viewactivities.php', 'videos' => 'https://www.youtube.com/@godisverynear',
+        'activities' => 'activities.php', 'videos' => 'https://www.youtube.com/@godisverynear',
         'books' => '/publication.html', 'contact' => 'contact.php',
     ];
     ?><!doctype html>
@@ -116,13 +116,13 @@ function page_start($title, $active, $description = '') {
 <meta name="description" content="<?= e($description ?: t('site.description')) ?>">
 <meta property="og:title" content="<?= e($full) ?>">
 <meta property="og:description" content="<?= e($description ?: t('site.description')) ?>">
-<meta property="og:image" content="https://hinduupm.org/new/assets/img/hero.webp">
+<meta property="og:image" content="<?= e($image ?: 'https://hinduupm.org/new/assets/img/hero.webp') ?>">
 <meta name="theme-color" content="#162b75">
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 </head>
 <body class="lang-<?= $lang ?>">
 <a class="skip" href="#main"><?= e(t('nav.skip')) ?></a>

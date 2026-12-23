@@ -122,28 +122,34 @@ function page_start($title, $active, $description = '') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 </head>
 <body class="lang-<?= $lang ?>">
 <a class="skip" href="#main"><?= e(t('nav.skip')) ?></a>
 <header class="site-header">
   <div class="wrap bar">
+    <img class="deity" src="assets/img/lingam.webp" width="150" height="134" alt="<?= e(t('alt.lingam')) ?>">
     <a class="brand" href="./">
-      <img src="assets/img/logo.webp" width="52" height="52" alt="">
+      <img src="assets/img/logo.webp" width="64" height="64" alt="">
       <span><b><?= e(t('site.name')) ?></b><small>Hindu United Progressive Movement</small></span>
     </a>
-    <nav class="langs" aria-label="Language">
-      <a href="<?= e(lang_url('ta')) ?>" lang="ta" <?= $lang === 'ta' ? 'aria-current="true"' : '' ?>>தமிழ்</a>
-      <a href="<?= e(lang_url('en')) ?>" lang="en" <?= $lang === 'en' ? 'aria-current="true"' : '' ?>>English</a>
-      <a href="<?= e(lang_url('hi')) ?>" lang="hi" <?= $lang === 'hi' ? 'aria-current="true"' : '' ?>>हिन्दी</a>
-    </nav>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="<?= e(t('nav.menu')) ?>">☰</button>
+    <img class="deity" src="assets/img/krishna.webp" width="109" height="164" alt="<?= e(t('alt.krishna')) ?>">
   </div>
-  <nav id="menu" class="wrap menu" aria-label="Main">
-    <?php foreach ($nav as $key => $href): ?>
-      <a href="<?= e($href) ?>" <?= $key === $active ? 'aria-current="page"' : '' ?>><?= e(t("nav.$key")) ?></a>
-    <?php endforeach; ?>
-  </nav>
+  <div class="menu-row">
+    <div class="wrap menu-bar">
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="<?= e(t('nav.menu')) ?>">☰ <?= e(t('nav.menu')) ?></button>
+      <nav id="menu" class="menu" aria-label="Main">
+        <?php foreach ($nav as $key => $href): ?>
+          <a href="<?= e($href) ?>" <?= $key === $active ? 'aria-current="page"' : '' ?>><?= e(t("nav.$key")) ?></a>
+        <?php endforeach; ?>
+      </nav>
+      <nav class="langs" aria-label="Language">
+        <a href="<?= e(lang_url('ta')) ?>" lang="ta" <?= $lang === 'ta' ? 'aria-current="true"' : '' ?>>தமிழ்</a>
+        <a href="<?= e(lang_url('en')) ?>" lang="en" <?= $lang === 'en' ? 'aria-current="true"' : '' ?>>English</a>
+        <a href="<?= e(lang_url('hi')) ?>" lang="hi" <?= $lang === 'hi' ? 'aria-current="true"' : '' ?>>हिन्दी</a>
+      </nav>
+    </div>
+  </div>
 </header>
 <main id="main">
 <?php
@@ -170,7 +176,7 @@ function page_end() {
   </div>
   <p class="wrap copy">© <?= date('Y') ?> Hindu United Progressive Movement · Regd 185/4-2012</p>
 </footer>
-<script src="assets/js/site.js?v=1" defer></script>
+<script src="assets/js/site.js?v=2" defer></script>
 </body>
 </html>
 <?php

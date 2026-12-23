@@ -5,6 +5,9 @@ return [
     'site.tagline' => 'Hindu United Progressive Movement',
     'site.description' => 'A spiritual movement based in Tamil Nadu that spreads Dharma through mantra chanting and the six-time Maansik Pooja.',
 
+    'alt.lingam' => 'Siva lingam',
+    'alt.krishna' => 'Krishna giving the Gita to Arjuna',
+
     'nav.skip' => 'Skip to content',
     'nav.menu' => 'Menu',
     'nav.home' => 'Home',

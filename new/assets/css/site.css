@@ -30,21 +30,24 @@ h2 { font-size: 30px; }
 .skip:focus { left: 8px; top: 8px; background: #fff; color: #000; padding: 6px 10px; z-index: 10; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-/* Header */
-.site-header { background: var(--navy); border-bottom: 3px solid var(--saffron); position: sticky; top: 0; z-index: 5; }
-.bar { display: flex; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 6px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand img { width: 52px; height: 52px; border-radius: 8px; }
-.brand b { display: block; font-family: var(--head-font); color: var(--gold); font-size: 20px; line-height: 1.2; white-space: nowrap; }
-.brand small { color: var(--muted); font-size: 13px; }
-.langs { margin-left: auto; display: flex; gap: 4px; font-size: 14px; }
-.langs a { text-decoration: none; padding: 2px 8px; border-radius: 20px; color: var(--muted); }
-.langs a[aria-current] { background: var(--saffron); color: #fff; }
-.menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 26px; cursor: pointer; }
-.menu { display: flex; gap: 24px; padding-bottom: 10px; font-size: 15px; }
+/* Header: Siva lingam on the left, Krishna on the right, as on the old site */
+.site-header { background: var(--blue); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+.deity { height: 130px; width: auto; flex: none; object-fit: contain; }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; text-decoration: none; }
+.brand img { width: 64px; height: 64px; border-radius: 10px; }
+.brand b { display: block; font-family: var(--head-font); color: var(--gold); font-size: 26px; line-height: 1.2; }
+.brand small { color: var(--muted); font-size: 14px; }
+.menu-row { background: var(--navy); border-top: 3px solid var(--saffron); border-bottom: 3px solid var(--saffron); position: sticky; top: 0; z-index: 5; }
+.menu-bar { display: flex; align-items: center; gap: 16px; }
+.menu { display: flex; gap: 24px; font-size: 15px; padding: 10px 0; }
 .menu a { text-decoration: none; white-space: nowrap; padding: 2px 0; }
 .menu a[aria-current] { color: var(--saffron); font-weight: 700; border-bottom: 2px solid var(--saffron); }
 .menu a:hover { color: var(--gold); }
+.langs { margin-left: auto; display: flex; gap: 4px; font-size: 14px; }
+.langs a { text-decoration: none; padding: 2px 8px; border-radius: 20px; color: var(--muted); white-space: nowrap; }
+.langs a[aria-current] { background: var(--saffron); color: #fff; }
+.menu-btn { display: none; background: none; border: 0; color: #fff; font: inherit; font-weight: 700; padding: 10px 0; cursor: pointer; }
 
 /* Hero */
 .hero { position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden; }
@@ -109,7 +112,7 @@ h2 { font-size: 30px; }
 .seva b { display: block; font-size: 16px; line-height: 1.4; }
 .seva small { color: var(--muted); font-size: 14px; }
 .seva-list { display: grid; gap: 28px; }
-.seva-row { display: grid; grid-template-columns: 2fr 3fr; gap: 28px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; scroll-margin-top: 120px; }
+.seva-row { display: grid; grid-template-columns: 2fr 3fr; gap: 28px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; scroll-margin-top: 70px; }
 .seva-row img { width: 100%; height: 100%; max-height: 320px; }
 .seva-row > div { padding: 20px 24px 20px 0; }
 .seva-row h2 { font-size: 26px; margin: 4px 0 8px; }
@@ -144,18 +147,21 @@ h2 { font-size: 30px; }
   .teachings { grid-template-columns: repeat(3, 1fr); }
   .seva-grid { grid-template-columns: repeat(2, 1fr); }
   .menu { gap: 18px; overflow-x: auto; }
+  .deity { height: 100px; }
 }
 /* Phones */
 @media (max-width: 700px) {
   body { font-size: 16px; }
   .wrap { padding: 0 16px; }
-  .brand small, .langs { display: none; }
-  .brand b { font-size: 17px; }
-  .menu-btn { display: block; margin-left: auto; }
-  .menu { display: none; flex-direction: column; gap: 4px; padding-bottom: 14px; }
+  .deity { height: 76px; }
+  .bar { gap: 8px; }
+  .brand img { width: 44px; height: 44px; }
+  .brand b { font-size: 18px; }
+  .brand small { display: none; }
+  .menu-bar { flex-wrap: wrap; }
+  .menu-btn { display: block; }
+  .menu { display: none; order: 3; width: 100%; flex-direction: column; gap: 6px; padding: 0 0 14px; }
   .menu.open { display: flex; }
-  .menu.open::after { content: ''; }
-  .site-header.open .langs { display: flex; }
   .hero { min-height: 440px; }
   .hero::before { background: linear-gradient(180deg, rgba(22,43,117,.75), rgba(22,43,117,.9)); }
   .hero h1 { font-size: 32px; }

@@ -128,7 +128,7 @@ function page_start($title, $active, $description = '') {
 <a class="skip" href="#main"><?= e(t('nav.skip')) ?></a>
 <header class="site-header">
   <div class="wrap bar">
-    <img class="deity" src="assets/img/lingam.webp" width="150" height="134" alt="<?= e(t('alt.lingam')) ?>">
+    <img class="deity" src="assets/img/lingam.webp" width="360" height="280" alt="<?= e(t('alt.lingam')) ?>">
     <a class="brand" href="./">
       <img src="assets/img/logo.webp" width="64" height="64" alt="">
       <span><b><?= e(t('site.name')) ?></b><small>Hindu United Progressive Movement</small></span>

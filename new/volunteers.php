@@ -34,7 +34,7 @@ page_start(t('vol.title'), 'volunteers', t('vol.sub'));
               <?php endif; ?>
               <div>
                 <h3><?= e($p['name']) ?></h3>
-                <?php if ($p['role']): ?><p class="muted"><?= e($p['role']) ?></p><?php endif; ?>
+                <?php if ($p['role']): ?><p class="role"><?= e(volunteer_role_label($p['role'])) ?></p><?php endif; ?>
                 <?php if ($d): ?>
                   <p class="contact-links">
                     <a href="tel:+<?= e($d) ?>">📞 <?= e($p['phone']) ?></a>

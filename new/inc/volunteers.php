@@ -18,6 +18,28 @@ const VOLUNTEER_TABLE_SQL = "CREATE TABLE IF NOT EXISTS district_volunteers (
     KEY district (district)
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
 
+// Responsibilities, highest first. The English name is what is saved; the
+// public page shows it in the visitor's language.
+const VOLUNTEER_ROLES = [
+    'President' => ['ta' => 'தலைவர்', 'hi' => 'अध्यक्ष'],
+    'Vice President' => ['ta' => 'துணைத் தலைவர்', 'hi' => 'उपाध्यक्ष'],
+    'District President' => ['ta' => 'மாவட்டத் தலைவர்', 'hi' => 'ज़िला अध्यक्ष'],
+    'Yoga Master' => ['ta' => 'யோகா மாஸ்டர்', 'hi' => 'योग मास्टर'],
+    'Yoga Teacher' => ['ta' => 'யோகா ஆசிரியர்', 'hi' => 'योग शिक्षक'],
+    'Volunteer' => ['ta' => 'தன்னார்வலர்', 'hi' => 'स्वयंसेवक'],
+];
+
+function volunteer_role_label($role) {
+    $lang = function_exists('site_lang') ? site_lang() : 'en';
+    return VOLUNTEER_ROLES[$role][$lang] ?? $role;
+}
+
+// Order inside a district: by responsibility, then the order number, then name.
+function volunteer_rank($role) {
+    $i = array_search($role, array_keys(VOLUNTEER_ROLES), true);
+    return $i === false ? count(VOLUNTEER_ROLES) : $i;
+}
+
 // Where volunteer photos are saved, relative to the site root.
 const VOLUNTEER_PHOTO_DIR = 'images/uploads/volunteers';
 
@@ -38,6 +60,10 @@ function volunteers_ensure_table() {
 // Active volunteers grouped by district: ['Trichy' => [rows], ...].
 function volunteers_by_district($all = false) {
     $rows = site_query('SELECT * FROM district_volunteers' . ($all ? '' : ' WHERE active = 1') . ' ORDER BY district, sort_order, name');
+    usort($rows, function ($a, $b) {
+        return [$a['district'], volunteer_rank($a['role']), (int) $a['sort_order'], $a['name']]
+            <=> [$b['district'], volunteer_rank($b['role']), (int) $b['sort_order'], $b['name']];
+    });
     $out = [];
     foreach ($rows as $r) {
         $out[$r['district']][] = $r;

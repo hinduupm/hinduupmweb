@@ -99,7 +99,13 @@ page_start('Volunteers – admin', 'volunteers');
       <datalist id="districts"><?php foreach ($districts as $d): ?><option value="<?= e($d) ?>"><?php endforeach; ?></datalist>
       <label>Name *<input name="name" required value="<?= e($edit['name'] ?? '') ?>"></label>
       <label>Phone<input name="phone" inputmode="tel" value="<?= e($edit['phone'] ?? '') ?>"></label>
-      <label class="grow">Seva or place (optional)<input name="role" placeholder="e.g. Trichy GH annadhanam" value="<?= e($edit['role'] ?? '') ?>"></label>
+      <?php $cur = $edit['role'] ?? 'Volunteer'; ?>
+      <label>Responsibility
+        <select name="role">
+          <?php foreach (array_keys(VOLUNTEER_ROLES) as $r): ?><option <?= $cur === $r ? 'selected' : '' ?>><?= e($r) ?></option><?php endforeach; ?>
+          <?php if ($cur !== '' && !isset(VOLUNTEER_ROLES[$cur])): ?><option selected value="<?= e($cur) ?>"><?= e($cur) ?> (old entry)</option><?php endif; ?>
+        </select>
+      </label>
       <label>Photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
       <label>Order<input type="number" name="sort_order" value="<?= (int) ($edit['sort_order'] ?? 0) ?>" style="width:90px"></label>
       <label class="check"><input type="checkbox" name="active" <?= ($edit['active'] ?? 1) ? 'checked' : '' ?>> Show on the site</label>

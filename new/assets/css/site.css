@@ -334,3 +334,4 @@ h2.district { margin: 32px 0 14px; padding-bottom: 6px; border-bottom: 1px solid
   .teach-img { height: 200px; }
   .prose td, .prose th { padding: 8px 10px; font-size: 14.5px; }
 }
+.person .role { color: var(--saffron); font-weight: 700; font-size: 14px; }

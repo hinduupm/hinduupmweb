@@ -4,6 +4,19 @@
 
 const SITE_LANGS = ['ta', 'en', 'hi'];
 
+// The district volunteers pages (volunteers.php and volunteers-admin.php) are
+// hidden for now: no menu or footer link, and both pages send visitors home.
+// Set to true to bring them back.
+const SHOW_VOLUNTEERS = false;
+
+// Sends the visitor to the home page when the volunteers pages are hidden.
+function volunteers_hidden_exit() {
+    if (!SHOW_VOLUNTEERS) {
+        header('Location: ./', true, 302);
+        exit;
+    }
+}
+
 // Language: ?lang= wins and is remembered in a cookie for a year. A first-time
 // visitor gets Tamil, unless their browser asks for Hindi, or for English
 // without any Indian locale (a visitor from outside India).
@@ -106,6 +119,9 @@ function page_start($title, $active, $description = '', $image = '') {
         'activities' => 'activities.php', 'events' => 'events.php', 'videos' => 'videos.php',
         'books' => 'books.php', 'volunteers' => 'volunteers.php', 'contact' => 'contact.php',
     ];
+    if (!SHOW_VOLUNTEERS) {
+        unset($nav['volunteers']);
+    }
     ?><!doctype html>
 <html lang="<?= $lang ?>">
 <head>
@@ -166,7 +182,7 @@ function page_end() {
     </div>
     <div>
       <h2><?= e(t('footer.links')) ?></h2>
-      <p><a href="seva.php"><?= e(t('nav.seva')) ?></a><br><a href="books.php"><?= e(t('nav.books')) ?></a><br><a href="volunteers.php"><?= e(t('nav.volunteers')) ?></a><br><a href="videos.php"><?= e(t('nav.videos')) ?></a></p>
+      <p><a href="seva.php"><?= e(t('nav.seva')) ?></a><br><a href="books.php"><?= e(t('nav.books')) ?></a><br><?php if (SHOW_VOLUNTEERS): ?><a href="volunteers.php"><?= e(t('nav.volunteers')) ?></a><br><?php endif; ?><a href="videos.php"><?= e(t('nav.videos')) ?></a></p>
     </div>
     <div>
       <h2><?= e(t('footer.follow')) ?></h2>

@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/inc/boot.php';
+volunteers_hidden_exit();
 require __DIR__ . '/inc/volunteers.php';
 
 $groups = volunteers_by_district();

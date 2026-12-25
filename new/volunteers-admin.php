@@ -1,13 +1,14 @@
 <?php
 // Approvers add, edit and remove district annadhanam volunteers here.
 // Uses the same login as pendingActivities.php.
+require_once __DIR__ . '/inc/boot.php';
+volunteers_hidden_exit();
 session_start();
 if (empty($_SESSION['logged_in'])) {
     $_SESSION['after_login'] = $_SERVER['REQUEST_URI'] ?? '/new/volunteers-admin.php';
     header('Location: /login.php');
     exit;
 }
-require __DIR__ . '/inc/boot.php';
 require __DIR__ . '/inc/volunteers.php';
 
 if (empty($_SESSION['vol_token'])) {

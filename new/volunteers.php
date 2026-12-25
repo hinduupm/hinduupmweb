@@ -19,11 +19,11 @@ page_start(t('vol.title'), 'volunteers', t('vol.sub'));
     <?php else: ?>
       <nav class="chips" aria-label="<?= e(t('vol.districts')) ?>">
         <?php foreach (array_keys($groups) as $i => $d): ?>
-          <a href="#d<?= $i ?>"><?= e($d) ?> <span><?= count($groups[$d]) ?></span></a>
+          <a href="#d<?= $i ?>"><?= e(district_label($d)) ?> <span><?= count($groups[$d]) ?></span></a>
         <?php endforeach; ?>
       </nav>
       <?php $i = 0; foreach ($groups as $district => $people): ?>
-        <h2 class="district" id="d<?= $i++ ?>"><?= e($district) ?></h2>
+        <h2 class="district" id="d<?= $i++ ?>"><?= e(district_label($district)) ?></h2>
         <div class="people">
           <?php foreach ($people as $p): $d = phone_digits($p['phone']); ?>
             <article class="person">

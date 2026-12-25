@@ -22,6 +22,8 @@ return [
     'footer.links' => 'Links',
     'footer.donate' => 'Donate',
     'footer.donate_more' => 'QR code and bank details →',
+    'footer.follow' => 'Follow us',
+    'footer.whatsapp' => 'Follow our WhatsApp channel',
 
     'home.mantra_label' => 'Mantra of the day',
     'home.mantra' => 'Om Namasivaya',
@@ -126,9 +128,10 @@ return [
     // Phase 4: melas, videos, books, volunteers
     'nav.events' => 'Melas & fairs',
     'nav.volunteers' => 'Volunteers',
-    'videos.sub' => 'Talks, mantras and seva from our two YouTube channels. Press a video to play it here.',
+    'videos.sub' => 'Talks, mantras and seva from our YouTube channels. Press a video to play it here.',
     'videos.gvn' => 'Talks on chanting mantras, Maansik Pooja and living with God close at hand.',
     'videos.dt' => 'Tamil devotional talks and divine messages.',
+    'videos.upm' => 'Videos of our activities: annadhanam, yoga classes, prayers and seva across Tamil Nadu.',
     'videos.subscribe' => 'Subscribe',
     'videos.open' => 'Open the channel on YouTube',
     'videos.all' => 'All videos',

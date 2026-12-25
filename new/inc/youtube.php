@@ -6,9 +6,22 @@
 const YT_CHANNELS = [
     'gvn' => ['name' => 'GodIsVeryNear', 'handle' => 'godisverynear', 'id' => ''],
     'dt' => ['name' => 'DheiveegaThendral', 'handle' => '', 'id' => 'UCnB_TsbRvtXbI6mPFtuRlsw'],
+    // Videos of our activities; 'img' is the picture shown if the feed can't be read.
+    'upm' => ['name' => 'Hindu UPM', 'handle' => 'hinduupm', 'id' => 'UCLUejiIDvr9qm4oX1DuLoUQ', 'img' => 'anna'],
 ];
 const YT_CACHE_DIR = 'images/uploads/cache';
 const YT_CACHE_SECONDS = 6 * 3600;
+
+// Channels in the order to show them: Dheiveega Thendral (Tamil) first for
+// Tamil readers, GodIsVeryNear first for everyone else, then the activities channel.
+function yt_channels_for_lang($lang) {
+    $order = $lang === 'ta' ? ['dt', 'gvn', 'upm'] : ['gvn', 'dt', 'upm'];
+    $out = [];
+    foreach ($order as $key) {
+        $out[$key] = YT_CHANNELS[$key];
+    }
+    return $out + YT_CHANNELS;
+}
 
 function yt_channel_url(array $c) {
     return $c['handle'] ? 'https://www.youtube.com/@' . $c['handle'] : 'https://www.youtube.com/channel/' . $c['id'];
@@ -23,11 +36,12 @@ function yt_fetch($url) {
 // Channel ID for a handle such as "godisverynear", read from the channel page.
 function yt_resolve_id($handle) {
     $html = yt_fetch('https://www.youtube.com/@' . rawurlencode($handle));
-    if ($html && preg_match('~(?:"externalId"|"channelId")\s*:\s*"(UC[\w-]{22})"~', $html, $m)) {
-        return $m[1];
-    }
-    if ($html && preg_match('~youtube\.com/channel/(UC[\w-]{22})~', $html, $m)) {
-        return $m[1];
+    // The page also names featured channels, so read the channel's own ID
+    // (externalId or the canonical link) before any other channelId.
+    foreach (['~"externalId"\s*:\s*"(UC[\w-]{22})"~', '~rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"~'] as $re) {
+        if ($html && preg_match($re, $html, $m)) {
+            return $m[1];
+        }
     }
     return null;
 }

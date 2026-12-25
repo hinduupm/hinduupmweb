@@ -22,6 +22,8 @@ return [
     'footer.links' => 'लिंक',
     'footer.donate' => 'दान',
     'footer.donate_more' => 'QR कोड और बैंक विवरण →',
+    'footer.follow' => 'हमें फ़ॉलो करें',
+    'footer.whatsapp' => 'हमारा WhatsApp चैनल फ़ॉलो करें',
 
     'home.mantra_label' => 'आज का मंत्र',
     'home.mantra' => 'ॐ नमः शिवाय',
@@ -126,9 +128,10 @@ return [
     // Phase 4: melas, videos, books, volunteers
     'nav.events' => 'मेले',
     'nav.volunteers' => 'स्वयंसेवक',
-    'videos.sub' => 'हमारे दो YouTube चैनलों से प्रवचन, मंत्र और सेवा। वीडियो दबाएँ, यहीं चलेगा।',
+    'videos.sub' => 'हमारे YouTube चैनलों से प्रवचन, मंत्र और सेवा। वीडियो दबाएँ, यहीं चलेगा।',
     'videos.gvn' => 'मंत्र जाप, मानसिक पूजा और भगवान को पास अनुभव करके जीने पर प्रवचन।',
     'videos.dt' => 'तमिल आध्यात्मिक प्रवचन और दिव्य संदेश।',
+    'videos.upm' => 'हमारी गतिविधियों के वीडियो: तमिलनाडु भर में अन्नदान, योग कक्षाएँ, प्रार्थना और सेवा।',
     'videos.subscribe' => 'सब्सक्राइब करें',
     'videos.open' => 'YouTube पर चैनल खोलें',
     'videos.all' => 'सभी वीडियो',

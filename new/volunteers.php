@@ -19,11 +19,11 @@ page_start(t('vol.title'), 'volunteers', t('vol.sub'));
     <?php else: ?>
       <nav class="chips" aria-label="<?= e(t('vol.districts')) ?>">
         <?php foreach (array_keys($groups) as $i => $d): ?>
-          <a href="#d<?= $i ?>"><?= e($d) ?> <span><?= count($groups[$d]) ?></span></a>
+          <a href="#d<?= $i ?>"><?= e(district_label($d)) ?> <span><?= count($groups[$d]) ?></span></a>
         <?php endforeach; ?>
       </nav>
       <?php $i = 0; foreach ($groups as $district => $people): ?>
-        <h2 class="district" id="d<?= $i++ ?>"><?= e($district) ?></h2>
+        <h2 class="district" id="d<?= $i++ ?>"><?= e(district_label($district)) ?></h2>
         <div class="people">
           <?php foreach ($people as $p): $d = phone_digits($p['phone']); ?>
             <article class="person">
@@ -34,7 +34,7 @@ page_start(t('vol.title'), 'volunteers', t('vol.sub'));
               <?php endif; ?>
               <div>
                 <h3><?= e($p['name']) ?></h3>
-                <?php if ($p['role']): ?><p class="muted"><?= e($p['role']) ?></p><?php endif; ?>
+                <?php if ($p['role']): ?><p class="role"><?= e(volunteer_role_label($p['role'])) ?></p><?php endif; ?>
                 <?php if ($d): ?>
                   <p class="contact-links">
                     <a href="tel:+<?= e($d) ?>">📞 <?= e($p['phone']) ?></a>

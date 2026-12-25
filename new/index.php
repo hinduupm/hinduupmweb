@@ -33,7 +33,7 @@ page_start('', 'home');
   </dl>
 </div>
 
-<section class="section">
+<section class="section" id="teachings">
   <div class="wrap">
     <h2><?= e(t('teach.title')) ?></h2>
     <p class="sub"><?= e(t('teach.sub')) ?></p>
